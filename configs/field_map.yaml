@@ -1,0 +1,532 @@
+# ETA-9035E field map
+# strategy: text | select | radio | checkbox | attest_group | skip
+# labels: tried via get_by_label / get_by_text
+# selectors: CSS/XPath fallbacks if label matching fails
+# section: used for fill order and reporting
+
+fields:
+  A.1:
+    section: A
+    strategy: radio
+    labels:
+      - "Indicate the type of visa classification"
+      - "visa classification supported"
+      - "H-1B"
+    selectors:
+      - "input[type='radio'][value*='H-1B' i]"
+      - "input[type='radio'][value='H-1B']"
+      - "label:has-text('H-1B') input[type='radio']"
+
+  B.1:
+    section: B
+    strategy: text
+    labels: ["Job Title", "title of the job"]
+    selectors: ["input[name*='job_title']", "input[id*='jobTitle']", "input[name*='jobTitle']"]
+  B.2:
+    section: B
+    strategy: text
+    labels: ["SOC Code", "SOC/O*NET", "O*NET-SOC Code"]
+    selectors: ["input[name*='soc']", "input[id*='soc']"]
+  B.3:
+    section: B
+    strategy: text
+    labels: ["Occupational Title", "SOC Occupational Title"]
+    selectors: ["input[name*='occupation']", "input[id*='occupation']"]
+  B.4:
+    section: B
+    strategy: radio
+    labels: ["Is this a full-time position", "Full-Time Position"]
+    selectors: ["input[type='radio'][name*='full_time']", "input[type='radio'][name*='fullTime']"]
+  B.5:
+    section: B
+    strategy: text
+    labels: ["Begin Date", "Period of Intended Employment From", "Start Date"]
+    selectors: ["input[name*='begin']", "input[id*='begin']", "input[name*='start_date']"]
+  B.6:
+    section: B
+    strategy: text
+    labels: ["End Date", "Period of Intended Employment To"]
+    selectors: ["input[name*='end']", "input[id*='end']", "input[name*='end_date']"]
+  B.7:
+    section: B
+    strategy: text
+    labels: ["Total Worker Positions", "Total number of worker positions"]
+    selectors: ["input[name*='total_worker']", "input[id*='totalWorker']"]
+  B.7a:
+    section: B
+    strategy: text
+    labels: ["New employment", "B.7a"]
+    selectors: ["input[name*='new_employment']", "input[name*='7a']"]
+  B.7b:
+    section: B
+    strategy: text
+    labels: ["Continuation of previously approved employment", "B.7b"]
+    selectors: ["input[name*='continuation']", "input[name*='7b']"]
+  B.7c:
+    section: B
+    strategy: text
+    labels: ["Change in previously approved employment", "B.7c"]
+    selectors: ["input[name*='change']", "input[name*='7c']"]
+  B.7d:
+    section: B
+    strategy: text
+    labels: ["New concurrent employment", "B.7d"]
+    selectors: ["input[name*='concurrent']", "input[name*='7d']"]
+  B.7e:
+    section: B
+    strategy: text
+    labels: ["Change of employer", "B.7e"]
+    selectors: ["input[name*='change_employer']", "input[name*='7e']"]
+  B.7f:
+    section: B
+    strategy: text
+    labels: ["Amended petition", "B.7f"]
+    selectors: ["input[name*='amended']", "input[name*='7f']"]
+
+  C.1:
+    section: C
+    strategy: text
+    labels: ["Legal Business Name", "Employer's Legal Business Name"]
+    selectors: ["input[name*='legal_business']", "input[name*='employer_name']"]
+  C.2:
+    section: C
+    strategy: text
+    labels: ["Trade Name", "DBA", "Doing Business As"]
+    selectors: ["input[name*='trade']", "input[name*='dba']"]
+  C.3:
+    section: C
+    strategy: text
+    labels: ["Address 1", "Street Address"]
+    selectors: ["input[name*='address1']", "input[name*='address_1']"]
+  C.4:
+    section: C
+    strategy: text
+    optional: true
+    labels: ["Address 2"]
+    selectors: ["input[name*='address2']", "input[name*='address_2']"]
+  C.5:
+    section: C
+    strategy: text
+    labels: ["City"]
+    selectors: ["input[name*='city']"]
+  C.6:
+    section: C
+    strategy: select
+    labels: ["State"]
+    selectors: ["select[name*='state']"]
+  C.7:
+    section: C
+    strategy: text
+    labels: ["Postal Code", "Zip Code", "ZIP"]
+    selectors: ["input[name*='postal']", "input[name*='zip']"]
+  C.8:
+    section: C
+    strategy: select
+    labels: ["Country"]
+    selectors: ["select[name*='country']"]
+  C.9:
+    section: C
+    strategy: text
+    optional: true
+    labels: ["Province"]
+    selectors: ["input[name*='province']"]
+  C.10:
+    section: C
+    strategy: text
+    labels: ["Telephone Number", "Phone"]
+    selectors: ["input[name*='phone']", "input[name*='telephone']"]
+  C.11:
+    section: C
+    strategy: text
+    optional: true
+    labels: ["Extension"]
+    selectors: ["input[name*='extension']", "input[name*='ext']"]
+  C.12:
+    section: C
+    strategy: text
+    labels: ["Federal Employer Identification Number", "FEIN", "EIN"]
+    selectors: ["input[name*='fein']", "input[name*='ein']"]
+  C.13:
+    section: C
+    strategy: text
+    labels: ["NAICS Code"]
+    selectors: ["input[name*='naics']"]
+
+  D.1:
+    section: D
+    strategy: text
+    labels: ["Contact's Last Name", "Employer Point of Contact Last Name", "Last (family) name", "Last Name"]
+    selectors: ["input[name*='contact'][name*='last']", "input[name*='last_name']", "input[name*='lastname']"]
+  D.2:
+    section: D
+    strategy: text
+    labels: ["Contact's First Name", "Employer Point of Contact First Name", "First (given) name", "First Name"]
+    selectors: ["input[name*='contact'][name*='first']", "input[name*='first_name']", "input[name*='firstname']"]
+  D.3:
+    section: D
+    strategy: text
+    optional: true
+    labels: ["Contact's Middle Name", "Middle Name"]
+    selectors: ["input[name*='contact'][name*='middle']", "input[name*='middle']"]
+  D.4:
+    section: D
+    strategy: text
+    labels: ["Contact's Job Title", "Point of Contact Job Title", "Job Title"]
+    selectors: ["input[name*='contact_title']", "input[name*='job_title']"]
+  D.5:
+    section: D
+    strategy: text
+    labels: ["Address 1"]
+    selectors: ["input[name*='address1']"]
+  D.6:
+    section: D
+    strategy: text
+    optional: true
+    labels: ["Address 2"]
+    selectors: ["input[name*='address2']"]
+  D.7:
+    section: D
+    strategy: text
+    labels: ["City"]
+    selectors: ["input[name*='city']"]
+  D.8:
+    section: D
+    strategy: select
+    labels: ["State"]
+    selectors: ["select[name*='state']"]
+  D.9:
+    section: D
+    strategy: text
+    labels: ["Postal Code", "ZIP"]
+    selectors: ["input[name*='postal']", "input[name*='zip']"]
+  D.10:
+    section: D
+    strategy: select
+    labels: ["Country"]
+    selectors: ["select[name*='country']"]
+  D.11:
+    section: D
+    strategy: text
+    optional: true
+    labels: ["Province"]
+    selectors: ["input[name*='province']"]
+  D.12:
+    section: D
+    strategy: text
+    labels: ["Telephone Number", "Phone"]
+    selectors: ["input[name*='phone']", "input[name*='telephone']"]
+  D.13:
+    section: D
+    strategy: text
+    optional: true
+    labels: ["Extension"]
+    selectors: ["input[name*='extension']"]
+  D.14:
+    section: D
+    strategy: text
+    labels: ["Email", "E-Mail"]
+    selectors: ["input[name*='email']", "input[type='email']"]
+
+  E.1:
+    section: E
+    strategy: radio
+    labels: ["Is the employer represented by an attorney", "Attorney or Agent"]
+    selectors: ["input[type='radio'][name*='attorney']", "input[type='radio'][name*='agent']"]
+  E.2:
+    section: E
+    strategy: text
+    labels: ["Attorney Last Name", "Last Name"]
+    selectors: ["input[name*='attorney'][name*='last']", "input[name*='last_name']"]
+  E.3:
+    section: E
+    strategy: text
+    labels: ["Attorney First Name", "First Name"]
+    selectors: ["input[name*='attorney'][name*='first']", "input[name*='first_name']"]
+  E.4:
+    section: E
+    strategy: text
+    optional: true
+    labels: ["Middle Name"]
+    selectors: ["input[name*='middle']"]
+  E.5:
+    section: E
+    strategy: text
+    labels: ["Address 1"]
+    selectors: ["input[name*='address1']"]
+  E.6:
+    section: E
+    strategy: text
+    optional: true
+    labels: ["Address 2"]
+    selectors: ["input[name*='address2']"]
+  E.7:
+    section: E
+    strategy: text
+    labels: ["City"]
+    selectors: ["input[name*='city']"]
+  E.8:
+    section: E
+    strategy: select
+    labels: ["State"]
+    selectors: ["select[name*='state']"]
+  E.9:
+    section: E
+    strategy: text
+    labels: ["Postal Code", "ZIP"]
+    selectors: ["input[name*='postal']"]
+  E.10:
+    section: E
+    strategy: select
+    labels: ["Country"]
+    selectors: ["select[name*='country']"]
+  E.11:
+    section: E
+    strategy: text
+    optional: true
+    labels: ["Province"]
+    selectors: ["input[name*='province']"]
+  E.12:
+    section: E
+    strategy: text
+    labels: ["Telephone Number", "Phone"]
+    selectors: ["input[name*='phone']"]
+  E.13:
+    section: E
+    strategy: text
+    optional: true
+    labels: ["Extension"]
+    selectors: ["input[name*='extension']"]
+  E.14:
+    section: E
+    strategy: text
+    labels: ["Email", "E-Mail"]
+    selectors: ["input[name*='email']"]
+  E.15:
+    section: E
+    strategy: text
+    labels: ["Law Firm", "Business Name", "Firm Name"]
+    selectors: ["input[name*='law_firm']", "input[name*='firm']"]
+  E.16:
+    section: E
+    strategy: text
+    labels: ["FEIN", "Law Firm FEIN"]
+    selectors: ["input[name*='fein']"]
+  E.17:
+    section: E
+    strategy: text
+    labels: ["State Bar Number", "Bar Number"]
+    selectors: ["input[name*='bar']"]
+  E.18:
+    section: E
+    strategy: select
+    labels: ["State of highest court", "Highest Court State"]
+    selectors: ["select[name*='highest_court_state']", "select[name*='bar_state']"]
+  E.19:
+    section: E
+    strategy: text
+    labels: ["Name of highest court", "Highest Court"]
+    selectors: ["input[name*='highest_court']"]
+
+  F.1:
+    section: F
+    strategy: text
+    labels: ["Place of Employment Information", "Worksite Number", "Number of Workers"]
+    selectors: ["input[name*='num_workers']", "input[name*='workers']"]
+  F.2:
+    section: F
+    strategy: radio
+    labels: ["Is the worker(s) paid by means of a stipend", "Educational Cooperative"]
+    selectors: ["input[type='radio'][name*='stipend']", "input[type='radio'][name*='cooperative']"]
+  F.3:
+    section: F
+    strategy: text
+    optional: true
+    labels: ["Secondary Entity", "Name of secondary entity"]
+    selectors: ["input[name*='secondary']"]
+  F.4:
+    section: F
+    strategy: text
+    labels: ["Address 1", "Worksite Address"]
+    selectors: ["input[name*='address1']", "input[name*='worksite']"]
+  F.5:
+    section: F
+    strategy: text
+    optional: true
+    labels: ["Address 2"]
+    selectors: ["input[name*='address2']"]
+  F.6:
+    section: F
+    strategy: text
+    labels: ["City"]
+    selectors: ["input[name*='city']"]
+  F.7:
+    section: F
+    strategy: text
+    labels: ["County"]
+    selectors: ["input[name*='county']"]
+  F.8:
+    section: F
+    strategy: select
+    labels: ["State/District/Territory", "State"]
+    selectors: ["select[name*='state']"]
+  F.9:
+    section: F
+    strategy: text
+    labels: ["Postal Code", "ZIP"]
+    selectors: ["input[name*='postal']"]
+  F.10:
+    section: F
+    strategy: text
+    labels: ["Wage Rate From", "Wage Rate Paid From", "Basic Wage Rate From"]
+    selectors: ["input[name*='wage_from']", "input[name*='wageRateFrom']"]
+  F.10a:
+    section: F
+    strategy: select
+    labels: ["Per", "Wage Unit From", "Unit of Pay"]
+    selectors: ["select[name*='wage_from_unit']", "select[name*='unit']"]
+  F.11:
+    section: F
+    strategy: text
+    labels: ["Wage Rate To", "Wage Rate Paid To"]
+    selectors: ["input[name*='wage_to']", "input[name*='wageRateTo']"]
+  F.11a:
+    section: F
+    strategy: select
+    labels: ["Per", "Wage Unit To"]
+    selectors: ["select[name*='wage_to_unit']"]
+  F.12:
+    section: F
+    strategy: select
+    optional: true
+    labels: ["Prevailing Wage Source", "Wage Source"]
+    selectors: ["select[name*='wage_source']", "select[name*='prevailing']"]
+  F.13:
+    section: F
+    strategy: text
+    labels: ["Year", "Prevailing Wage Year", "OES Year"]
+    selectors: ["input[name*='year']", "select[name*='year']"]
+  F.14a:
+    section: F
+    strategy: text
+    optional: true
+    labels: ["Area of Intended Employment", "MSA", "OES"]
+    selectors: ["input[name*='area']", "input[name*='msa']"]
+  F.14c:
+    section: F
+    strategy: skip
+    optional: true
+    labels: []
+    selectors: []
+  F.14d:
+    section: F
+    strategy: skip
+    optional: true
+    labels: []
+    selectors: []
+
+  G.1:
+    section: G
+    strategy: attest_group
+    labels: ["Labor Condition Statements", "I have read and agree"]
+    selectors:
+      - "input[type='checkbox'][name*='labor']"
+      - "input[type='radio'][name*='labor']"
+      - "input[type='checkbox'][name*='statement']"
+
+  H.1:
+    section: H
+    strategy: radio
+    labels: ["H-1B Dependent", "Is the employer H-1B dependent", "H-1B-dependent"]
+    selectors:
+      - "input[type='radio'][name*='dependent']"
+      - "input[name='h1_is_dependent']"
+  H.2:
+    section: H
+    strategy: radio
+    labels: ["Willful Violator", "willful violator"]
+    selectors:
+      - "input[type='radio'][name*='willful']"
+      - "input[name*='willful']"
+  H.3:
+    section: H
+    strategy: checkbox
+    optional: true
+    labels: ["Exempt H-1B"]
+    selectors: ["input[type='checkbox'][name*='exempt']"]
+  H.4:
+    section: H
+    strategy: text
+    optional: true
+    labels: ["Appendix"]
+    selectors: ["input[name*='appendix']"]
+
+  I.1:
+    section: I
+    strategy: select
+    optional: true
+    labels: ["Public Disclosure Information", "Public disclosure"]
+    selectors: ["select[name*='public']", "input[name*='public']"]
+
+  J.1:
+    section: J
+    strategy: radio
+    optional: true
+    labels: ["Declaration of Employer", "I declare"]
+    selectors: ["input[type='radio'][name*='declare']", "input[type='checkbox'][name*='declare']"]
+  J.2:
+    section: J
+    strategy: text
+    optional: true
+    labels: ["Last Name"]
+    selectors: ["input[name*='last_name']"]
+  J.3:
+    section: J
+    strategy: text
+    optional: true
+    labels: ["First Name"]
+    selectors: ["input[name*='first_name']"]
+  J.4:
+    section: J
+    strategy: text
+    optional: true
+    labels: ["Middle Name"]
+    selectors: ["input[name*='middle']"]
+  J.6:
+    section: J
+    strategy: text
+    optional: true
+    labels: ["Date Signed", "Date"]
+    selectors: ["input[name*='date']", "input[type='date']"]
+
+  K.1:
+    section: K
+    strategy: text
+    optional: true
+    labels: ["Attorney Last Name", "Last Name"]
+    selectors: ["input[name*='last_name']"]
+  K.2:
+    section: K
+    strategy: text
+    optional: true
+    labels: ["Attorney First Name", "First Name"]
+    selectors: ["input[name*='first_name']"]
+  K.3:
+    section: K
+    strategy: text
+    optional: true
+    labels: ["Middle Name"]
+    selectors: ["input[name*='middle']"]
+  K.4:
+    section: K
+    strategy: text
+    optional: true
+    labels: ["Firm/Business Name", "Law Firm"]
+    selectors: ["input[name*='firm']", "input[name*='business']"]
+  K.5:
+    section: K
+    strategy: text
+    optional: true
+    labels: ["Email", "E-Mail"]
+    selectors: ["input[name*='email']"]
+
+section_order: [A, B, C, D, E, F, G, H, I, J, K]

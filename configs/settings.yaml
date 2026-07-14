@@ -1,0 +1,92 @@
+flag:
+  base_url: "https://flag.dol.gov"
+  # Do NOT use /user/login — that is the wrong Drupal local form.
+  # Auth entry is the header "Sign In" control on the home page.
+  use_header_sign_in: true
+  # Relative paths tried in order after authentication
+  lca_entry_paths:
+    - "/dashboard"
+    - "/user"
+    - "/programs/LCA"
+
+browser:
+  headless: false
+  slow_mo_ms: 50
+  viewport:
+    width: 1440
+    height: 900
+  default_timeout_ms: 30000
+  navigation_timeout_ms: 60000
+
+session:
+  dir: ".flag_session"
+  auth_timeout_seconds: 1200
+  auth_poll_seconds: 2
+
+auth:
+  # Page is considered authenticated when at least one of these is visible
+  authenticated_selectors:
+    - "text=My Cases"
+    - "text=My Account"
+    - "text=Dashboard"
+    - "text=Sign Out"
+    - "a[href*='logout']"
+    - "a[href*='user/logout']"
+  # Signals we are still on a login surface (optional heuristics)
+  login_selectors:
+    - "input[name='name']"
+    - "input#edit-name"
+    - "text=Login.gov"
+    - "text=Unrecognized username or password"
+
+safety:
+  # Never click controls whose accessible name / text matches these (case-insensitive)
+  forbidden_click_patterns:
+    - "submit application"
+    - "file application"
+    - "final submit"
+    - "certify and submit"
+    - "submit for processing"
+  # Preferred Save Draft button labels (tried in order)
+  save_draft_patterns:
+    - "Save Draft"
+    - "Save as Draft"
+    - "Save"
+  allow_save_only: true
+
+reporting:
+  output_dir: "output"
+
+data:
+  default_file: "data/lca_test_data.json"
+  # Filled when JSON value is blank/"00" — cover every blank key so the form can go green
+  sample_fallbacks:
+    C.4: "Suite 100"
+    C.9: "101"
+    C.11: "102"
+    D.1: "Smith"
+    D.2: "Jane"
+    D.3: "A"
+    D.4: "HR Manager"
+    D.6: "Floor 2"
+    D.11: "101"
+    D.13: "102"
+    E.4: "M"
+    E.11: "103"
+    E.13: "104"
+    F.3: "N/A"
+    F.5: "Suite 200"
+    F.10: "120000"
+    F.11: "120000"
+    F.12: "OES"
+    F.14a: "San Francisco County"
+    F.14c: "San Francisco-Oakland-Berkeley, CA"
+    F.14d: "Level II"
+    H.3: "No"
+    H.4: "No"
+    I.1: "Website"
+    J.1: "Smith"
+    J.2: "Jane"
+    J.3: "A"
+    J.4: "HR Manager"
+    K.3: "M"
